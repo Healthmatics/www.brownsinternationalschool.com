@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browns International School</title>
+<style>
+    /* Reset & Base */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+    }
+
+    /* Navbar Styles */
+    nav {
+        background-color: #F17D06; /* Light Brown */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    /* Logo Section */
+    .logo-section {
+        background-color: #F17D06; /* White background for logo */
+        padding: 5px 10px;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo-section img {
+        height: 40px;
+    }
+
+    .logo-section span {
+        font-weight: bold;
+        color: #ffffff;
+        font-size: 1rem;
+    }
+
+    /* Menu Items */
+    .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+    }
+
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+        padding: 5px 10px;
+        border-radius: 3px;
+    }
+
+    .nav-links a:hover {
+        background-color: rgb(136, 0, 0);
+        color: #ffffff;
+        text-decoration: underline;
+    }
+
+    /* Apply Button */
+    .apply-btn {
+        background-color: rgb(136, 0, 0);
+        color: #F17D06;
+        border: 2px solid #F17D06;
+        padding: 6px 14px;
+        border-radius: 4px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .apply-btn:hover {
+        background-color: #F17D06;
+        color: white;
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+        display: none;
+        font-size: 1.8rem;
+        color: white;
+        cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+        .nav-links {
+            position: absolute;
+            top: 70px;
+            right: 0;
+            background-color: #F17D06;
+            flex-direction: column;
+            width: 200px;
+            display: none;
+            padding: 10px;
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .menu-toggle {
+            display: block;
+        }
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <!-- Logo -->
+    <div class="logo-section">
+        <img src="images/logo.png" alt="School Logo">
+        <span>Browns International School</span>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+
+    <!-- Menu Items -->
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="curriculla.html">Curricula</a>
+        <a href="admissions.html">Admissions</a>
+        <a href="academics.html">Academics</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html" class="apply-btn">Online Class</a>
+    </div>
+</nav>
+
+<script>
+    function toggleMenu() {
+        document.getElementById("navLinks").classList.toggle("active");
+    }
+</script>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    /* ===== HERO BANNER ===== */
+    .hero {
+        position: relative;
+        height: 90vh;
+        background: url('images/8.jpg') no-repeat center center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(to bottom, rgba(255,255,255,0.3), rgba(0,0,0,0.6));
+        z-index: 1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        padding: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        color: white; /* Headline */
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        color: #ffffff; /* Subheading */
+    }
+
+    .hero-content .apply-btn {
+        background-color: rgb(136, 0, 0);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .hero-content .apply-btn:hover {
+        background-color: #F17D06;
+    }
+
+    /* ===== QUICK SNAPSHOT ===== */
+    .quick-snapshot {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 50px 20px;
+        gap: 20px;
+        background-color: #f8f8f8;
+    }
+
+    .snapshot-card {
+        background-color: white;
+        width: 250px;
+        text-align: center;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+
+    .snapshot-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .snapshot-card i {
+        font-size: 40px;
+        color: #F17D06; /* Icon Accent */
+        margin-bottom: 15px;
+    }
+
+    .snapshot-card h3 {
+        color: #F17D06; /* Heading */
+        margin-bottom: 10px;
+    }
+
+    .snapshot-card p {
+        color: #555;
+        font-size: 0.95rem;
+    }
+
+    /* ===== CALL TO ACTION ===== */
+    .call-to-action {
+        background-color: #F17D06;
+        color: white;
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .call-to-action h2 {
+        margin-bottom: 20px;
+    }
+
+    .call-to-action a {
+        background-color: white;
+        color: #F17D06;
+        padding: 12px 25px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .call-to-action a:hover {
+        background-color: #f0e5d8;
+    }
+
+</style>
+<!-- Add fontawesome icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Achieving Excellence: Cambridge & GES at Browns International</h1>
+        <p>Empowering Students in Adenta and Beyond</p>
+        <a href="admissions.html" class="apply-btn">Apply Now</a>
+    </div>
+</section>
+
+<!-- ===== QUICK SNAPSHOT ===== -->
+<section class="quick-snapshot">
+    <div class="snapshot-card">
+        <i class="fas fa-globe"></i>
+        <h3>Cambridge Curriculum</h3>
+        <p>World-class education with global recognition.</p>
+    </div>
+    <div class="snapshot-card">
+        <i class="fas fa-book"></i>
+        <h3>GES Curriculum</h3>
+        <p>Strong foundation in Ghana's educational standards.</p>
+    </div>
+    <div class="snapshot-card">
+        <i class="fas fa-map-marker-alt"></i>
+        <h3>Prime Adenta Location</h3>
+        <p>Conveniently located for easy access.</p>
+    </div>
+</section>
+
+<!-- ===== CALL TO ACTION ===== -->
+<section class="call-to-action">
+    <h2>Admissions Open for 2025/2026 – Enquire Today!</h2>
+    <a href="admissions.html">Start Application</a>
+</section>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #fff;
+    }
+
+    /* ===== SECTION 1 – OUR IDENTITY ===== */
+    .our-identity {
+        background-color: white;
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .our-identity h2 {
+        color: #F17D06;
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .divider {
+        width: 60px;
+        height: 4px;
+        background-color: #F17D06;
+        margin: 0 auto 20px auto;
+        border-radius: 2px;
+    }
+
+    .our-identity p {
+        max-width: 800px;
+        margin: auto;
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    /* ===== SECTION 2 – OUR LOCATION ===== */
+    .our-location {
+        padding: 50px 20px;
+        text-align: center;
+        background-color: #f8f8f8;
+    }
+
+    .our-location h2 {
+        color: #F17D06;
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .map-frame {
+        background-color: white;
+        border: 4px solid #F17D06;
+        border-radius: 8px;
+        overflow: hidden;
+        max-width: 800px;
+        margin: 20px auto 0 auto;
+        height: 400px;
+    }
+
+    .map-frame iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    /* ===== SECTION 3 – MILESTONES ===== */
+    .milestones {
+        padding: 50px 20px;
+    }
+
+    .milestones h2 {
+        color: #F17D06;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .timeline-card {
+        padding: 20px;
+        border-radius: 8px;
+        color: #333;
+    }
+
+    .timeline-card:nth-child(odd) {
+        background-color: #F17D06;
+        color: white;
+    }
+
+    .timeline-card:nth-child(even) {
+        background-color: white;
+        border: 2px solid #F17D06;
+    }
+
+    .timeline-card h3 {
+        margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+        .timeline {
+            padding: 0 10px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- ===== OUR IDENTITY ===== -->
+<section class="our-identity">
+    <h2>Our Identity</h2>
+    <div class="divider"></div>
+    <p>
+        Browns International School is committed to delivering
+        quality education through both the Cambridge and GES curricula. Our mission
+        is to empower students with knowledge, skills, and values to excel in an
+        ever-changing world.
+    </p>
+</section>
+
+<!-- ===== OUR LOCATION ===== -->
+<section class="our-location">
+    <h2>Our Location</h2>
+    <div class="divider"></div>
+    <div class="map-frame">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.022446050826!2d-0.1849506241888773!3d5.704723694986243!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf80f7b945e1a1%3A0x3f02eac4ff9e1b2!2sAdenta%20Barrier!5e0!3m2!1sen!2sgh!4v1691922938470!5m2!1sen!2sgh"
+            allowfullscreen=""
+            loading="lazy">
+        </iframe>
+    </div>
+</section>
+
+<!-- ===== MILESTONES ===== -->
+<section class="milestones">
+    <h2>Our Milestones</h2>
+    <div class="timeline">
+        <div class="timeline-card">
+            <h3>2015</h3>
+            <p>Founded with a vision to provide quality education in Adenta.</p>
+        </div>
+        <div class="timeline-card">
+            <h3>2018</h3>
+            <p>Expanded to include the Cambridge International Curriculum.</p>
+        </div>
+        <div class="timeline-card">
+            <h3>2022</h3>
+            <p>Achieved recognition for excellence in both academic and extracurricular activities.</p>
+        </div>
+        <div class="timeline-card">
+            <h3>2025</h3>
+            <p>Admissions open for the 2025/2026 academic year.</p>
+        </div>
+    </div>
+</section>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #fff;
+    }
+
+    /* General Heading Styles */
+    h2 {
+        margin-bottom: 10px;
+        font-size: 2rem;
+    }
+
+    .divider {
+        width: 60px;
+        height: 4px;
+        margin-bottom: 20px;
+        border-radius: 2px;
+    }
+
+    /* ===== SECTION 1 – CAMBRIDGE PROGRAMME ===== */
+    .cambridge {
+        background-color: white;
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .cambridge h2 {
+        color: #F17D06;
+    }
+
+    .cambridge .divider {
+        background-color: #F17D06;
+        margin: 0 auto 20px auto;
+    }
+
+    .cambridge p {
+        max-width: 800px;
+        margin: auto;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    /* ===== SECTION 2 – GES PROGRAMME ===== */
+    .ges {
+        background-color: #F17D06;
+        padding: 50px 20px;
+        text-align: center;
+        color: white;
+    }
+
+    .ges h2 {
+        color: white;
+    }
+
+    .ges .divider {
+        background-color: white;
+        margin: 0 auto 20px auto;
+    }
+
+    .ges p {
+        max-width: 800px;
+        margin: auto;
+        line-height: 1.6;
+    }
+
+    /* ===== SECTION 3 – COMPARATIVE HIGHLIGHTS ===== */
+    .comparison {
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .comparison h2 {
+        color: #F17D06;
+    }
+
+    .comparison .divider {
+        background-color: #F17D06;
+        margin: 0 auto 20px auto;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        max-width: 900px;
+        margin: auto;
+    }
+
+    table th, table td {
+        padding: 15px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    table th {
+        background-color: #F17D06;
+        color: white;
+    }
+
+    table tr:nth-child(even) {
+        background-color: #f9f9f9; /* White-ish */
+    }
+
+    table tr:nth-child(odd) {
+        background-color: #f0e4d2; /* Light brown tint */
+    }
+
+    @media (max-width: 768px) {
+        table, thead, tbody, th, td, tr {
+            display: block;
+            width: 100%;
+        }
+
+        table tr {
+            margin-bottom: 15px;
+        }
+
+        table td {
+            padding-left: 50%;
+            position: relative;
+        }
+
+        table td::before {
+            content: attr(data-label);
+            position: absolute;
+            left: 15px;
+            font-weight: bold;
+            color: #F17D06;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- ===== CAMBRIDGE PROGRAMME ===== -->
+<section class="cambridge">
+    <h2>Cambridge Programme</h2>
+    <div class="divider"></div>
+    <p>
+        Our Cambridge International Curriculum offers a global standard of education, preparing students
+        for IGCSE and A-Level qualifications. With a strong emphasis on critical thinking, creativity, and
+        academic excellence, the programme equips learners with skills for the modern world.
+    </p>
+</section>
+
+<!-- ===== GES PROGRAMME ===== -->
+<section class="ges">
+    <h2>GES Programme</h2>
+    <div class="divider"></div>
+    <p>
+        The Ghana Education Service curriculum ensures students receive a comprehensive national
+        education, aligned with local standards. We integrate strong moral values, cultural awareness,
+        and academic rigor to develop well-rounded individuals.
+    </p>
+</section>
+
+<!-- ===== COMPARATIVE HIGHLIGHTS ===== -->
+<section class="comparison">
+    <h2>Comparative Highlights</h2>
+    <div class="divider"></div>
+    <table>
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>Cambridge Curriculum</th>
+                <th>GES Curriculum</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Scope</td>
+                <td>International standard, globally recognized</td>
+                <td>National standard, locally recognized</td>
+            </tr>
+            <tr>
+                <td>Assessment</td>
+                <td>Checkpoint exams</td>
+                <td>BECE, WASSCE exams</td>
+            </tr>
+            <tr>
+                <td>Focus Areas</td>
+                <td>Critical thinking, problem-solving, global outlook</td>
+                <td>Foundational knowledge, cultural context</td>
+            </tr>
+            <tr>
+                <td>Progression</td>
+                <td>Pathway to universities worldwide</td>
+                <td>Pathway to local and regional universities</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .divider {
+        width: 60px;
+        height: 4px;
+        border-radius: 2px;
+        margin: 0 auto 20px auto;
+    }
+
+    /* ===== SECTION 1 – OPEN ADMISSIONS NOTICE ===== */
+    .admissions-banner {
+        background-color: #F17D06; /* Light brown */
+        color: white;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .admissions-banner h2 {
+        margin-bottom: 10px;
+    }
+
+    .admissions-banner p {
+        font-size: 1.2rem;
+    }
+
+    /* ===== SECTION 2 – STEPS TO APPLY ===== */
+    .steps {
+        padding: 50px 20px;
+        background-color: white;
+        text-align: center;
+    }
+
+    .steps h2 {
+        color: #F17D06;
+    }
+
+    .steps .divider {
+        background-color: #F17D06;
+    }
+
+    .step-cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .step-card {
+        background-color: white;
+        border: 2px solid #F17D06;
+        border-radius: 8px;
+        padding: 20px;
+        width: 280px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .step-icon {
+        font-size: 40px;
+        color: #F17D06;
+        margin-bottom: 15px;
+    }
+
+    .step-card h3 {
+        color: #F17D06;
+        margin-bottom: 10px;
+    }
+
+    .step-card p {
+        color: #555;
+        line-height: 1.5;
+    }
+
+    /* ===== SECTION 3 – APPLY ONLINE ===== */
+    .apply-online {
+        padding: 50px 20px;
+        text-align: center;
+        background-color: #f9f9f9;
+    }
+
+    .apply-online h2 {
+        color: #F17D06;
+    }
+
+    .apply-online .divider {
+        background-color: #F17D06;
+    }
+
+    .apply-btn {
+        background-color: #F17D06;
+        color: white;
+        padding: 12px 24px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+    .apply-btn:hover {
+        background-color: #F17D06;
+    }
+
+    @media (max-width: 768px) {
+        .step-cards {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
+
+<!-- ===== SECTION 1 – OPEN ADMISSIONS NOTICE ===== -->
+<section class="admissions-banner">
+    <h2>Admissions Now Open</h2>
+    <p>Enroll now for the 2025/2026 Academic Year at Browns International School.</p>
+</section>
+
+<!-- ===== SECTION 2 – STEPS TO APPLY ===== -->
+<section class="steps">
+    <h2>Steps to Apply</h2>
+    <div class="divider"></div>
+    <div class="step-cards">
+        <div class="step-card">
+            <div class="step-icon">📄</div>
+            <h3>Complete Application Form</h3>
+            <p>Fill in the online or downloadable admission form with accurate details.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-icon">📅</div>
+            <h3>Submit Documents</h3>
+            <p>Provide age verification, previous school records, and any other required documents.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-icon">✅</div>
+            <h3>Confirmation</h3>
+            <p>Await our admission team’s confirmation and further enrollment instructions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SECTION 3 – APPLY ONLINE ===== -->
+<section class="apply-online">
+    <h2>Apply Online</h2>
+    <div class="divider"></div>
+    <p>Start your application journey today with our simple online process.</p>
+    <a href="#" class="apply-btn">Apply Now</a>
+</section>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #fff;
+        color: #333;
+    }
+    h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    .divider {
+        width: 60px;
+        height: 4px;
+        border-radius: 2px;
+        margin: 0 auto 20px auto;
+        background-color: #F17D06;
+    }
+    /* ===== SECTION 1 – HOLISTIC LEARNING ===== */
+    .holistic-learning {
+        background-color: white;
+        padding: 50px 20px;
+    }
+    .holistic-learning h2 {
+        color: #F17D06;
+    }
+
+    /* ===== SNAPSHOT GALLERY ===== */
+    .snapshot-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        padding: 20px;
+    }
+    .snapshot-gallery img {
+        border: 3px solid white;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        width: 300px;
+        height: auto;
+    }
+    .snapshot-gallery img:hover {
+        border-color: #F17D06;
+        transform: scale(1.03);
+    }
+
+    /* ===== NEWS & UPDATES ===== */
+    .news-section {
+        background-color: white;
+        padding: 50px 20px;
+    }
+    .news-section h2 {
+        color: #F17D06;
+    }
+    .news-card {
+        border-radius: 8px;
+        overflow: hidden;
+        width: 300px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        margin: 15px;
+    }
+    .news-card-title {
+        background-color: #F17D06;
+        color: white;
+        padding: 10px;
+        font-weight: bold;
+    }
+    .news-card-body {
+        background-color: white;
+        padding: 15px;
+        color: #333;
+    }
+    .news-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* ===== GALLERY PAGE ===== */
+    .photo-feed {
+        padding: 50px 20px;
+        background-color: white;
+    }
+    .photo-feed img {
+        border: 2px solid #F17D06;
+        margin: 10px;
+        width: 250px;
+        height: auto;
+    }
+    .video-highlights iframe {
+        border: 4px solid #F17D06;
+        margin: 10px;
+        width: 400px;
+        height: 225px;
+    }
+
+    /* ===== CONTACT US ===== */
+    .contact-section {
+        padding: 50px 20px;
+    }
+    .map-section {
+        background-color: white;
+        padding: 20px;
+        border: 2px solid #F17D06;
+    }
+    .inquiry-form input, .inquiry-form textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 2px solid #F17D06;
+        border-radius: 4px;
+    }
+    .inquiry-form button {
+        background-color: #F17D06;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+    .social-links {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    .social-links a {
+        background-color: white;
+        border-radius: 50%;
+        padding: 10px;
+        border: 2px solid #F17D06;
+        color: #F17D06;
+        text-decoration: none;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+    }
+    .social-links a:hover {
+        background-color: #F17D06;
+        color: white;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+        background-color: #F17D06;
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+    }
+    footer a {
+        color: white;
+        text-decoration: none;
+    }
+    footer a:hover {
+        text-decoration: underline;
+    }
+    .footer-social {
+        margin-top: 15px;
+    }
+    .footer-social a {
+        border: 2px solid white;
+        padding: 8px;
+        border-radius: 50%;
+        margin: 0 5px;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    .footer-social a:hover {
+        background-color: white;
+        color: #F17D06;
+    }
+    .accreditations img {
+        background-color: white;
+        padding: 5px;
+        margin: 5px;
+        height: 40px;
+    }
+
+    @media (max-width: 768px) {
+        .snapshot-gallery, .news-container, .photo-feed {
+            flex-direction: column;
+            align-items: center;
+        }
+        .video-highlights iframe {
+            width: 100%;
+        }
+    }
+</style>
+
+<!-- ===== ACADEMICS & ACTIVITIES ===== -->
+<section class="holistic-learning">
+    <h2>Holistic Learning</h2>
+    <div class="divider"></div>
+    <p style="text-align:center; max-width:700px; margin:auto;">
+        We provide a balanced education, blending academic excellence with extracurricular activities that nurture every child's potential.
+    </p>
+</section>
+
+<section class="snapshot-gallery">
+    <img src="images/17.jpg" alt="Activity 1">
+    <img src="images/23.jpg" alt="Activity 2">
+    <img src="images/25.jpg" alt="Activity 3">
+</section>
+
+<!-- ===== NEWS & UPDATES ===== -->
+<section class="news-section" style="padding:50px 20px; background-color:#fff; font-family:sans-serif; text-align:center;">
+    
+    <!-- Heading -->
+    <h2 style="color:#F17D06; font-size:2rem; margin-bottom:10px;">News & Events</h2>
+    <div style="width:60px;height:4px;background-color:#F17D06;margin:0 auto 30px auto;"></div>
+
+    <!-- Container -->
+    <div class="news-container" style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center;">
+        
+        <!-- Column 1 -->
+        <div class="news-card" style="flex:1 1 300px; max-width:350px; background-color:white; border:2px solid #F17D06; border-radius:12px; padding:20px; box-shadow:0 5px 15px rgba(0,0,0,0.1); transition:transform 0.4s ease, box-shadow 0.4s ease;">
+            <div class="news-card-title" style="color:#ffffff; font-size:1.3rem; font-weight:bold; margin-bottom:10px;">2025 BECE Exams</div>
+            <div class="news-card-body" style="color:#555; font-size:1rem;">Final preparations for the 2025 Basic Education Certificate Examination.</div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="news-card" style="flex:1 1 300px; max-width:350px; background-color:white; border:2px solid #F17D06; border-radius:12px; padding:20px; box-shadow:0 5px 15px rgba(0,0,0,0.1); transition:transform 0.4s ease, box-shadow 0.4s ease;">
+            <div class="news-card-title" style="color: #ffffff; font-size:1.3rem; font-weight:bold; margin-bottom:10px;">2025 Cambridge Checkpoint</div>
+            <div class="news-card-body" style="color:#555; font-size:1rem;">International assessment preparations for the 2025 Cambridge Checkpoint Exams.</div>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="news-card" style="flex:1 1 300px; max-width:350px; background-color:white; border:2px solid #F17D06; border-radius:12px; padding:20px; box-shadow:0 5px 15px rgba(0,0,0,0.1); transition:transform 0.4s ease, box-shadow 0.4s ease;">
+            <div class="news-card-title" style="color: #ffffff; font-size:1.3rem; font-weight:bold; margin-bottom:10px;">2025 Graduation Program</div>
+            <div class="news-card-body" style="color:#555; font-size:1rem;">Celebrating our graduates with a grand ceremony in July 2025.</div>
+        </div>
+
+    </div>
+
+    <style>
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Fade-in animation */
+        .news-card {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .news-card:nth-child(1) { animation-delay: 0.2s; }
+        .news-card:nth-child(2) { animation-delay: 0.4s; }
+        .news-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</section>
+
+
+<section class="photo-feed" style="padding:50px 20px; text-align:center; background-color:white;">
+    <h2 style="color:#F17D06;">Photo Feed</h2>
+    <div class="divider" style="width:60px;height:4px;background-color:#C4A484;margin:0 auto 30px auto;"></div>
+    
+    <div style="
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:20px;
+        max-width:1200px;
+        margin:0 auto;
+    ">
+
+        <img src="images/10.jpg" alt="Gallery Photo 1" class="zoom-img">
+        <img src="images/4.jpg" alt="Gallery Photo 2" class="zoom-img">
+        <img src="images/7.jpg" alt="Gallery Photo 3" class="zoom-img">
+        <img src="images/16.jpg" alt="Gallery Photo 4" class="zoom-img">
+        <img src="images/14.jpg" alt="Gallery Photo 5" class="zoom-img">
+        <img src="images/11.jpg" alt="Gallery Photo 6" class="zoom-img">
+        <img src="images/10.jpg" alt="Gallery Photo 7" class="zoom-img">
+        <img src="images/12.jpg" alt="Gallery Photo 8" class="zoom-img">
+
+    </div>
+</section>
+
+<style>
+    .zoom-img {
+        width: 250px;
+        height: auto;
+        border: 3px solid #C4A484;
+        border-radius: 8px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+    }
+    .zoom-img:hover {
+        transform: scale(1.08);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .zoom-img:active {
+        transform: scale(1.12);
+    }
+</style>
+<section class="video-highlights" style="padding:50px 20px; background-color:white;">
+    <h2 style="color:#F17D06; text-align:center;">Video Highlights</h2>
+    <div class="divider" style="width:60px;height:4px;background-color:#F17D06;margin:0 auto 20px auto;"></div>
+    
+    <div style="display:flex;flex-wrap:wrap;gap:30px;justify-content:center;">
+        
+        <!-- Video 1 -->
+        <div style="flex:1 1 300px;max-width:350px;text-align:center;padding:10px;box-sizing:border-box;">
+            <h3 style="color:#F17D06;margin-bottom:10px;">Video 1: Tour of School Building and Surroundings</h3>
+            <iframe width="100%" height="200" src="https://www.youtube.com/embed/sample1" frameborder="0" allowfullscreen></iframe>
+        </div>
+
+        <!-- Video 2 -->
+        <div style="flex:1 1 300px;max-width:350px;text-align:center;padding:10px;box-sizing:border-box;">
+            <h3 style="color:#F17D06;margin-bottom:10px;">Video 2: Tour of Playground and Classrooms</h3>
+            <iframe width="100%" height="200" src="https://www.youtube.com/embed/sample2" frameborder="0" allowfullscreen></iframe>
+        </div>
+
+        <!-- Video 3 -->
+        <div style="flex:1 1 300px;max-width:350px;text-align:center;padding:10px;box-sizing:border-box;">
+            <h3 style="color:#F17D06;margin-bottom:10px;">Video 3: Tour of Computer Lab and Library</h3>
+            <iframe width="100%" height="200" src="https://www.youtube.com/embed/sample3" frameborder="0" allowfullscreen></iframe>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===== CONTACT US ===== -->
+<section class="contact-section" style="padding:50px 20px; background-color:#fff; text-align:center; font-family:sans-serif;">
+    
+    <!-- Heading -->
+    <h2 style="color:#F17D06; font-size:2rem; margin-bottom:10px;">Contact Us</h2>
+    <div style="width:60px;height:4px;background-color:#F17D06;margin:0 auto 30px auto;"></div>
+
+    <!-- Map -->
+    <div class="map-section" style="margin-bottom:30px; max-width:800px; margin-left:auto; margin-right:auto; overflow:hidden; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.15); transition:transform 0.4s ease;">
+        <iframe src="https://maps.google.com/maps?q=adenta%20ghana&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+            width="100%" height="350" 
+            style="border:none; display:block;">
+        </iframe>
+    </div>
+
+    <style>
+        .map-section:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+    </style>
+</section>
+
+
+    <!-- Form -->
+    <form action="https://formsubmit.co/seidu99245@gmail.com" method="POST" style="max-width:500px;margin:0 auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <input type="text" name="name" placeholder="Your Name" required style="width:100%;padding:12px;margin-bottom:15px;border:2px solid #F17D06;border-radius:6px;outline:none;">
+        
+        <input type="email" name="email" placeholder="Your Email" required style="width:100%;padding:12px;margin-bottom:15px;border:2px solid #F17D06;border-radius:6px;outline:none;">
+        
+        <textarea name="message" placeholder="Your Message" rows="5" required style="width:100%;padding:12px;margin-bottom:15px;border:2px solid #F17D06;border-radius:6px;outline:none;"></textarea>
+        
+        <button type="submit" style="background:#F17D06;color:#fff;border:none;padding:12px 20px;border-radius:6px;cursor:pointer;font-size:1rem;">Send Message</button>
+        
+        <!-- Prevent spam -->
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="thankyou.html">
+    </form>
+
+    <!-- Social Media -->
+    <div class="social-links" style="margin-top:30px;display:flex;justify-content:center;gap:20px;">
+        <a href="https://facebook.com" target="_blank" style="width:40px;height:40px;border:2px solid #F17D06;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F17D06;font-size:20px;text-decoration:none;transition:0.3s;">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://instagram.com" target="_blank" style="width:40px;height:40px;border:2px solid #F17D06;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F17D06;font-size:20px;text-decoration:none;transition:0.3s;">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://youtube.com" target="_blank" style="width:40px;height:40px;border:2px solid #F17D06;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F17D06;font-size:20px;text-decoration:none;transition:0.3s;">
+            <i class="fab fa-youtube"></i>
+        </a>
+    </div>
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <style>
+        .social-links a:hover {
+            background-color: #F17D06;
+            color: white;
+        }
+    </style>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>&copy; 2012 - 2025 Browns International School | Designed & Developed By Rashlyn Graphics</p>
+    
+    <div class="accreditations">
+        <img src="images/camb.png" alt="Cambridge Accredited">
+        <img src="images/ges.png" alt="GES Accredited">
+    </div>
+</footer>
+
+</body>
+</html>
+
+</body>
+</html>
