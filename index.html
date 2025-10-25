@@ -429,6 +429,16 @@
 </head>
 <body>
 
+<script>
+  const params = new URLSearchParams(location.search);
+  
+  // Only show the site if owner uses ?preview=1
+  if(params.get('preview') !== '1') {
+    document.documentElement.innerHTML = ""; // Hide everything
+  }
+</script>
+
+
 <!-- ===== OUR IDENTITY ===== -->
 <section class="our-identity">
     <h2>Our Identity</h2>
